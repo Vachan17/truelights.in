@@ -1,0 +1,58 @@
+{
+  "marquee": [
+    "CANDID STORIES",
+    "UNFILTERED EMOTIONS",
+    "TIMELESS MOMENTS",
+    "DESTINATION WEDDINGS",
+    "TRUE LIGHTS.IN"
+  ],
+  "batches": [
+    {
+      "id": "batch1",
+      "name": "Featured Works — 04 Stories",
+      "count": 4
+    }
+  ],
+  "panels": [
+    {
+      "idx": "01",
+      "title": "Coastal Wedding Rituals",
+      "exif": "Traditional Ceremonies · Candid Moments",
+      "batch": "batch1",
+      "batchLabel": "FEATURED 01",
+      "img": "public/photo5.jpg",
+      "leakDelay": "0s",
+      "leakDuration": "10s"
+    },
+    {
+      "idx": "02",
+      "title": "Sunset Pre-Wedding",
+      "exif": "Outdoor Portraits · Golden Hour",
+      "batch": "batch1",
+      "batchLabel": "FEATURED 02",
+      "img": "public/photo8.jpg",
+      "leakDelay": "2.4s",
+      "leakDuration": "11.5s"
+    },
+    {
+      "idx": "03",
+      "title": "Sacred Muhurtham",
+      "exif": "Sacred Rituals · Fine Art",
+      "batch": "batch1",
+      "batchLabel": "FEATURED 03",
+      "img": "public/photo10.jpg",
+      "leakDelay": "5.1s",
+      "leakDuration": "9s"
+    },
+    {
+      "idx": "04",
+      "title": "Bridal Heritage",
+      "exif": "Bridal Elegance · Portraiture",
+      "batch": "batch1",
+      "batchLabel": "FEATURED 04",
+      "img": "public/photo11.jpg",
+      "leakDelay": "1.8s",
+      "leakDuration": "12s"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>True Lights.in — Wedding Photography Studio | Mangalore, Karnataka</title>
+<meta name="description" content="True Lights (truelights.in) is a premier wedding & portrait photography studio based in Mangalore, Karnataka. Capturing authentic emotions, traditional rituals, pre-wedding stories, and bridal portraits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- vertexShader -->
+<script id="js-vertex-shader" type="x-shader/x-vertex">
+attribute vec3 position;
+
+void main()	{
+  gl_Position = vec4(position, 1.0);
+}
+</script>
+
+<!-- fragmentShader -->
+<script id="js-fragment-shader" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 resolution;
+uniform float time;
+uniform float xScale;
+uniform float yScale;
+uniform float distortion;
+
+void main() {
+  vec2 p = (gl_FragCoord.xy * 2.0 - resolution) / min(resolution.x, resolution.y);
+  
+  float d = length(p) * distortion;
+  
+  float rx = p.x * (1.0 + d);
+  float gx = p.x;
+  float bx = p.x * (1.0 - d);
+
+  float r = 0.05 / abs(p.y + sin((rx + time) * xScale) * yScale);
+  float g = 0.05 / abs(p.y + sin((gx + time) * xScale) * yScale);
+  float b = 0.05 / abs(p.y + sin((bx + time) * xScale) * yScale);
+  
+  gl_FragColor = vec4(r, g, b, 1.0);
+}
+</script>
+</head>
+<body>
+
+<!-- ============================= 5-COLUMN GRID NAV ============================= -->
+<nav>
+  <a href="#work">Portfolio</a>
+  <a href="#story">About</a>
+  <div class="brand-cell">
+    <img src="tr 1.jpg.jpeg" alt="True Lights Logo" class="brand-logo-img" />
+  </div>
+  <a href="https://ranjudhamaphotography.vercel.app/#home" target="_blank" rel="noopener">Studio ↗</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+  <!-- ============================= SPLIT STICKY HERO LAYOUT ============================= -->
+  <section class="hero-split" id="work">
+    <!-- Sticky Left Panel (Stays Constant) -->
+    <div class="hero__sticky-panel">
+      <div class="reveal is-visible">
+        <span class="eyebrow">The Studio Of</span>
+        <h1 class="hero-title">True<br><em>Lights</em></h1>
+        <p class="hero-desc">Artistic wedding &amp; portrait photography studio. Capturing authentic emotions, sacred rituals, and candid love stories.</p>
+        <a href="https://ranjudhamaphotography.vercel.app/#home" target="_blank" rel="noopener" class="batch-btn" style="display:inline-flex; margin-top:1.4rem;">Main Studio ↗</a>
+      </div>
+    </div>
+
+    <!-- Vertically Scrolling Right Panel (Image Cards) -->
+    <div class="hero__scroll-content">
+
+
+      <div class="cards-list" id="cardsList">
+        <!-- Initial static fallbacks so page renders without JS -->
+        <article class="project-card" data-batch="batch1">
+          <div class="project-card__img-wrap">
+            <img src="public/photo5.jpg" alt="Coastal Wedding Rituals" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="frame__img" style="--gx:28%; --gy:62%; display:none; position:absolute; inset:0;"></div>
+          </div>
+          <div class="project-card__meta">
+            <span class="project-card__num">01 — FEATURED 01</span>
+            <h3 class="project-card__title">Coastal Wedding Rituals</h3>
+            <span class="project-card__exif">Traditional Ceremonies · Candid Moments</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-batch="batch1">
+          <div class="project-card__img-wrap">
+            <img src="public/photo8.jpg" alt="Sunset Pre-Wedding" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="frame__img" style="--gx:68%; --gy:40%; display:none; position:absolute; inset:0;"></div>
+          </div>
+          <div class="project-card__meta">
+            <span class="project-card__num">02 — FEATURED 02</span>
+            <h3 class="project-card__title">Sunset Pre-Wedding</h3>
+            <span class="project-card__exif">Outdoor Portraits · Golden Hour</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-batch="batch1">
+          <div class="project-card__img-wrap">
+            <img src="public/photo10.jpg" alt="Sacred Muhurtham" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="frame__img" style="--gx:40%; --gy:75%; display:none; position:absolute; inset:0;"></div>
+          </div>
+          <div class="project-card__meta">
+            <span class="project-card__num">03 — FEATURED 03</span>
+            <h3 class="project-card__title">Sacred Muhurtham</h3>
+            <span class="project-card__exif">Sacred Rituals · Fine Art</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-batch="batch1">
+          <div class="project-card__img-wrap">
+            <img src="public/photo11.jpg" alt="Bridal Heritage" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div class="frame__img" style="--gx:55%; --gy:30%; display:none; position:absolute; inset:0;"></div>
+          </div>
+          <div class="project-card__meta">
+            <span class="project-card__num">04 — FEATURED 04</span>
+            <h3 class="project-card__title">Bridal Heritage</h3>
+            <span class="project-card__exif">Bridal Elegance · Portraiture</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= MARQUEE ============================= -->
+  <div class="marquee">
+    <div class="marquee__track">
+      <span>Candid Stories <em>—</em> Unfiltered Emotions <em>—</em> Timeless Moments <em>—</em> True Lights.in <em>—</em></span>
+      <span>Candid Stories <em>—</em> Unfiltered Emotions <em>—</em> Timeless Moments <em>—</em> True Lights.in <em>—</em></span>
+    </div>
+  </div>
+
+  <!-- ============================= STATEMENT / ABOUT ============================= -->
+  <section id="story">
+    <div class="statement">
+      <div class="statement__visual reveal"></div>
+      <div class="statement__body reveal">
+        <h2>True Lights <span class="badge-mark"></span> is a <em>signature</em> wedding photography studio.</h2>
+        <p>Every wedding is a collection of unrepeatable emotions. True Lights specializes in authentic wedding stories, pre-wedding films, and timeless bridal portraits.</p>
+        <p>From quiet candid looks to grand evening celebrations, we document your journey with artistic vision, subtle framing, and genuine emotion.</p>
+        <a href="#contact" class="batch-btn" style="display:inline-flex; margin-top:1.6rem;">Book your wedding date ↓</a>
+        <a href="https://ranjudhamaphotography.vercel.app/#home" target="_blank" rel="noopener" class="batch-btn" style="display:inline-flex; margin-top:1.6rem; margin-left:0.5rem;">Visit Main Studio ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= RECENTLY SHOT / SPLIT ============================= -->
+  <section style="padding:0; position:relative; overflow:hidden;">
+    <div class="split" style="position:relative; overflow:hidden; background: #080d0a;">
+      <canvas id="webgl-canvas"></canvas>
+      <div class="split__panel on-dark reveal" style="position:relative; z-index:2; background:transparent;">
+        <span class="eyebrow">OUR PROCESS</span>
+        <div class="press-list">
+          <div class="press-item"><span class="idx">01.</span>Story &amp; Discovery</div>
+          <div class="press-item"><span class="idx">02.</span>Candid Documentation</div>
+          <div class="press-item"><span class="idx">03.</span>Timeless Curation</div>
+        </div>
+        <p class="press-note">Our signature process of turning authentic moments, candid smiles, and sacred rituals into timeless heirlooms.</p>
+      </div>
+      <div class="split__panel on-light reveal" style="position:relative; z-index:2; background:transparent; border-left:none; min-height:clamp(350px, 50vh, 520px);">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CONTACT CTA BANNER & FOOTER ============================= -->
+  <section id="contact" style="padding:0;">
+    <div class="cta-banner">
+      <div class="cta-banner__mark reveal">
+        <span class="eyebrow">The studio of</span>
+        <div class="lockup">True <em>Lights</em></div>
+      </div>
+      <div class="contact-center-strip reveal">
+        <div class="strip-logo-box">
+          <img src="tr 1.jpg.jpeg" alt="True Lights Logo" class="strip-logo-img" />
+        </div>
+      </div>
+      <div class="cta-banner__contact reveal">
+        <span class="eyebrow">Contact True Lights.in</span>
+        <h2>Let's capture your <em>special day.</em></h2>
+        <a class="contact__cta" href="mailto:ranjanshetty3999@gmail.com">ranjanshetty3999@gmail.com →</a>
+      </div>
+    </div>
+
+    <!-- ============================= FOOTER ============================= -->
+    <footer class="sitefoot-minimal">
+      <div class="footer-grid">
+        <div class="footer-grid__item footer-grid__copy">
+          © 2026 True Lights Studio. All Rights Reserved.
+        </div>
+        <div class="footer-grid__item footer-grid__logo">
+          <img src="tr 1.jpg.jpeg" alt="True Lights Logo" class="brand-logo-img" />
+        </div>
+        <div class="footer-grid__item footer-grid__social">
+          <a href="https://ranjudhamaphotography.vercel.app/#home" target="_blank" rel="noopener" style="margin-right:1rem;">Ranju Dhama Photography ↗</a>
+          <a href="https://www.instagram.com/truelights.in?igsh=b2lkaHJmc2xtZnAw" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<script>
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---------- Batch Filtering & Dynamic Data Loading ----------
+  async function loadData() {
+    try {
+      const res = await fetch('data.json');
+      if (!res.ok) return null;
+      return await res.json();
+    } catch(e) {
+      return null;
+    }
+  }
+
+  function renderPanels(panels) {
+    const cardsList = document.getElementById('cardsList');
+    if (!cardsList || !panels || !panels.length) return;
+    cardsList.innerHTML = '';
+    
+    panels.forEach((panel) => {
+      const article = document.createElement('article');
+      article.className = 'project-card';
+      article.dataset.batch = panel.batch || 'batch1';
+      
+      article.innerHTML = `
+        <div class="project-card__img-wrap">
+          <img src="${panel.img}" alt="${panel.title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="frame__img" style="--gx:40%; --gy:50%; display:none; position:absolute; inset:0;"></div>
+        </div>
+        <div class="project-card__meta">
+          <span class="project-card__num">${panel.idx} — ${(panel.batchLabel || 'BATCH 01').toUpperCase()}</span>
+          <h3 class="project-card__title">${panel.title}</h3>
+          <span class="project-card__exif">${panel.exif}</span>
+        </div>
+      `;
+      cardsList.appendChild(article);
+    });
+  }
+
+  const batchBtns = document.querySelectorAll('.batch-btn');
+
+  function applyBatchFilter(batch) {
+    const cards = document.querySelectorAll('.project-card');
+    cards.forEach(card => {
+      if (batch === 'all' || card.dataset.batch === batch) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  batchBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      batchBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyBatchFilter(btn.dataset.batch);
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const data = await loadData();
+    if (data && data.panels) {
+      renderPanels(data.panels);
+      // Re-apply active filter if any
+      const activeBtn = document.querySelector('.batch-btn.active');
+      if (activeBtn) applyBatchFilter(activeBtn.dataset.batch);
+    }
+  });
+</script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
